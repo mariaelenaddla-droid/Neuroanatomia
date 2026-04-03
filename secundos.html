@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Vías</title>
+    <link rel="stylesheet" href="chido.css">
+</head>
+<body class="secun">
+<div class="contenedor3">
+    <div class="cuadro">
+                 <h1 class="cuadro" id="titulo">Selecciona un estímulo</h1>
+                 </div>
+                
+</div>
+<div class="contenedortriv">
+        <img id="imagen" alt="Vía seleccionada" class="mi-imagen">
+      
+</div>
+ <div class="contpreg">
+                 <button class="btndanger" id="uno">Vasopresina</button>
+                 <button class="btndanger" id="dos">j</button>
+                 <button class="btndanger" id="tres">j</button>
+                <h1 class="result" id="result">Selecciona un estímulo</h1> 
+        
+</div>
+
+
+<script>
+    const contenedorPreg = document.querySelector(".contpreg");
+const vias = {
+    1: { titulo: "Núcleo activado: Núcleo Supraóptico", imagen: "img/trivia1.png", alternativa: "img/Efe/1.jpg", uno: "Vasopresina", dos: "TSH", tres: "Oxitocina", buena: "Vasopresina" },
+    2: { titulo: "Núcleo activado: Núcleo Paraventricular", imagen: "img/trivia1.png", alternativa: "img/Efe/2.jpg", uno: "Progesterona", dos: "Estrogeno", tres: "Oxitocina", buena: "Oxitocina" },
+    3: { titulo: "Núcleo activado: Neuronas de la zona medial (Núcleo infundibular o arcuato, preóptico, anterior, etc.)", imagen: "img/trivia1.png", alternativa: "img/Efe/3.jpg", uno: "Hormonas hipofisarias", dos: "Prolactina", tres: "Dopamina", buena: "Hormonas hipofisarias" },
+    4: { titulo: "Núcleo activado: Núcleos preóptico y anterior", imagen: "img/trivia2.png", alternativa: "img/Efe/4.jpg", uno: "Fibras reticuloespinales", dos: "NC(III, VII, IX, X) sacros (S2-S4)", tres: "Núcleo infundibula", buena: "NC(III, VII, IX, X) sacros (S2-S4)" },
+    5: { titulo: "Núcleo activado: Núcleos posterior y lateral", imagen: "img/trivia2.png", alternativa: "img/Efe/5.jpg", uno: "Células en los cuernos laterales de la médula espinal toracolumbar (T1-L2)", dos: "Núcleo anterior del tálamo", tres: " Cuerpos mamilares", buena: "Células en los cuernos laterales de la médula espinal toracolumbar (T1-L2)" },
+    6: { titulo: "Núcleo activado: Cuerpos mamilares", imagen: "img/trivia2.png", alternativa: "img/Efe/6.jpg", uno: "Quien sabe", dos: "Núcleo Supraquiasmático", tres: "Núcleo anterior del tálamo", buena: "Núcleo anterior del tálamo" },
+    
+};
+
+let estado = 0; // alternado de imagen
+let viaActual = null;
+
+function seleccionarVia(via) {
+    const info = vias[via] || { titulo: "Selecciona un estímulo", imagen: "img/inicio.jpg", alternativa: "img/inicio.png", uno: "", dos: "", tres: "", buena: "" };
+    
+    document.getElementById("titulo").innerText = info.titulo;
+    document.getElementById("imagen").src = info.imagen;
+    document.getElementById("uno").innerText = info.uno;
+    document.getElementById("dos").innerText = info.dos;
+    document.getElementById("tres").innerText = info.tres;
+    document.getElementById("result").innerText = ""; // limpiar resultado
+
+    viaActual = info; // ⚡ guarda el objeto completo
+    estado = 0;       // reset alternado
+}
+
+// Obtener vía de la URL
+const params = new URLSearchParams(window.location.search);
+const via = params.get('via');
+seleccionarVia(via);
+
+// Función para verificar respuesta
+function verificarRespuesta(seleccion) {
+    if (!viaActual) return;
+    const resultadoDiv = document.getElementById("result");
+    
+    if (seleccion === viaActual.buena) {
+        resultadoDiv.innerText = "¡Correcto!";
+        resultadoDiv.style.color = "green";
+    } else {
+        resultadoDiv.innerText = "Incorrecto";
+        resultadoDiv.style.color = "red";
+    }
+}
+
+// Asignar eventos a los botones
+document.getElementById("uno").onclick = () => verificarRespuesta(viaActual.uno);
+document.getElementById("dos").onclick = () => verificarRespuesta(viaActual.dos);
+document.getElementById("tres").onclick = () => verificarRespuesta(viaActual.tres);
+
+// Alternar imagen al hacer clic
+document.getElementById("imagen").onclick = function() {
+    if (!viaActual) return;
+
+    if (estado === 0) {
+        this.src = viaActual.alternativa;
+        estado = 1;
+         // Mostrar botones y resultado
+        contenedorPreg.classList.add("mostrar-ui");
+    } else {
+        this.src = viaActual.imagen;
+        estado = 0;
+         // Ocultarlos otra vez
+        contenedorPreg.classList.remove("mostrar-ui");
+
+    }
+};
+</script>
+
+</body>
+</html>
