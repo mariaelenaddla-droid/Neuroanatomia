@@ -1,181 +1,274 @@
-/* Primera.html */
 
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* ===== VARIABLES ===== */
+:root{
+  --color-principal:#4A4F9F;
+  --color-secundario:#94BBE9;
+  --texto:#303841;
+  --radio: clamp(120px, 30vw, 250px);
+}
+
+/* ===== INICIO ===== */
 .pagina-inicio{
-background: linear-gradient(135deg,rgba(187, 205, 231, 1) 19%, rgba(255, 255, 255, 1) 92%);
+  min-height:100vh;
+  background: linear-gradient(135deg,#BBCDE7 19%, #ffffff 92%);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
 }
 
 .tituloprin{
- font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  font-size: 35px;
-  font-weight:300;
-  color:#303841; 
-  position: absolute;
-  top: 40%;
-  left: 10%;
-}
-
-.btnprimary {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  font-size: 20px;
-  font-weight:600;
-  border: none; 
-  color: white; 
-  padding: 14px 35px; 
-  cursor: pointer; 
-  background: #4A4F9F
+  font-size: clamp(24px, 5vw, 40px);
+  font-weight:300;
+  color:var(--texto);
+  margin-bottom:30px;
 }
 
-.btnprimary:hover { 
-  background: radial-gradient(circle,rgba(74, 79, 159, 1) 49%, rgba(148, 187, 233, 1) 100%);
-}
-
+/* BOTONES PRINCIPALES */
 .menu-container{
-  position: absolute;
-  top: 65%;
-  left: 10%;
-
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
 
-/* Principa.html */
+.btnprimary{
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(14px, 2.5vw, 20px);
+  font-weight:600;
+  border:none;
+  color:white;
+  padding:12px 30px;
+  cursor:pointer;
+  background: var(--color-principal);
+  border-radius:8px;
+  transition:0.3s;
+}
+
+.btnprimary:hover{
+  background: radial-gradient(circle,var(--color-principal) 49%, var(--color-secundario) 100%);
+}
+
+/* ===== PRINCIPAL ===== */
 .princi{
-background: #02080C}
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#02080C;
+  padding:20px;
+}
+
+/* TEXTO SUPERIOR */
 .hola{
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  font-size: 30px;
-  font-weight:600;
-  border: none; 
-  color: white; 
-  padding: 14px 35px; 
-   position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  font-size: clamp(18px, 3vw, 30px);
+  color:white;
+  margin-bottom:30px;
+  text-align:center;
 }
 
+/* CONTENEDOR CIRCULAR */
 .menu-container2{
-  position: relative;
-  width: 400px;
-  height: 450px;
-  margin: 80px auto;
-  background: transparent;
-  border-radius: 50%;
-
+  position:relative;
+  width: min(80vw, 400px);
+  aspect-ratio:1/1;
 }
 
+/* IMAGEN CENTRO */
+.mi-imagen{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:50%;
+  height:auto;
+}
+
+/* BOTONES CIRCULARES */
 .btn{
-  position: absolute;
-  top: 50%;
-  left: 40%;
-  transform-origin: 0 0;
-  width: 170px;
-  height: 160px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  font-size: 20px;
-  font-weight:600;
-  border: none; 
-  color: white; 
-  padding: 14px 35px; 
-  cursor: pointer; 
-  background: radial-gradient(circle,rgba(74, 79, 159, 1) 49%, rgba(148, 187, 233, 1) 100%);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-origin:0 0;
 
-  border-radius: 50%;
-}
-.btn:hover { 
-  background: #000}
+  width: clamp(80px, 15vw, 150px);
+  height: clamp(80px, 15vw, 150px);
 
-/* distribuir en círculo */
-.b1 { transform: rotate(0deg)   translate(250px) rotate(0deg); }
-.b2 { transform: rotate(72deg)  translate(250px) rotate(-72deg); }
-.b3 { transform: rotate(144deg) translate(250px) rotate(-144deg); }
-.b4 { transform: rotate(216deg) translate(250px) rotate(-216deg); }
-.b5 { transform: rotate(288deg) translate(250px) rotate(-288deg); }
+  border-radius:50%;
+  border:none;
+  color:white;
+  cursor:pointer;
 
-.bajate{
-   position: fixed;
-  bottom: 170px;
-  left: 50px;
-  width: 100%;
+  font-size: clamp(10px, 2vw, 16px);
+  text-align:center;
+  padding:10px;
+
+  background: radial-gradient(circle,var(--color-principal) 49%, var(--color-secundario) 100%);
+  transition:0.3s;
 }
 
+.btn:hover{
+  background:#000;
+}
 
-/* Secun */
+/* DISTRIBUCIÓN CIRCULAR */
+.b1 { transform: rotate(0deg)   translate(var(--radio)) rotate(0deg); }
+.b2 { transform: rotate(72deg)  translate(var(--radio)) rotate(-72deg); }
+.b3 { transform: rotate(144deg) translate(var(--radio)) rotate(-144deg); }
+.b4 { transform: rotate(216deg) translate(var(--radio)) rotate(-216deg); }
+.b5 { transform: rotate(288deg) translate(var(--radio)) rotate(-288deg); }
+
+/* ===== SECUNDARIA ===== */
 .secun{
-   margin: 0;
-  min-height: 100vh;
-
-  display: flex;
-  flex-direction: column;
-
-  justify-content: center; /* vertical */
-  align-items: center;     /* horizontal */
-  align-items: center;
-background: radial-gradient(circle,rgba(46, 2, 114, 1) 25%, rgba(70, 77, 154, 1) 84%);}
-
-.contpreg{
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle,#2E0272 25%, #464D9A 84%);
+  padding:20px;
 }
 
-/* Cuando se activa */
-.contpreg.mostrar-ui{
-  opacity: 1;
-  pointer-events: auto;
+/* CONTENEDOR SUPERIOR */
+.contenedor3{
+  width:100%;
+  max-width:600px;
+  margin-bottom:20px;
+}
+
+.cuadro{
+  background:#B9C6E6;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
+}
+
+/* IMAGEN */
+.contenedortriv{
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .mi-imagen{
-  width: 50%;
-  height: 50%;
-   display: block;
-  margin: 0 auto;
+  width:100%;
+  max-width:400px;
 }
 
-.contenedortriv{
-
- align-items: center;
+/* PREGUNTAS (OCULTAS) */
+.contpreg{
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-top:20px;
 }
 
+.contpreg.mostrar-ui{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* BOTONES RESPUESTA */
+.btndanger{
+  border:none;
+  color:black;
+  padding:12px 20px;
+  cursor:pointer;
+  border-radius:5px;
+  background-color:white;
+  border:2px solid #310C78;
+  width:100%;
+  max-width:300px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.btndanger:hover{
+  background:transparent;
+  color:white;
+}
+
+/* RESULTADO */
+.result{
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 3vw, 25px);
+  color:#2D2368;
+  text-align:center;
+  margin-top:10px;
+}
+
+/* ===== FIX ESPECÍFICO PARA SECUN ===== */
+
+.secun{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:20px;
+  gap:20px;
+}
+
+/* CONTENEDOR SUPERIOR */
 .contenedor3{
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: normal;
-  font-size: 10px;
-  color:#413C75; 
-  position: absolute;
-  top: 0;
-  left: 20px;
-  right: 20px;
+  width:100%;
+  max-width:700px;
 }
 
-
-.btndanger {
-  border: none; 
-  color: black; 
-  padding: 14px 28px; 
-  cursor: pointer; 
-  border-radius: 5px;
-  background-color: white; 
-  border: 2px solid #310C78;} 
-.btndanger:hover {background: transparent; color: white;} 
- 
-
- .result {
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: normal;
-  font-size: 25px;
-  color:#2D2368 ;
-
+/* CAJA DE TEXTO */
+.cuadro{
+  background:#B9C6E6;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
 }
 
- .cuadro {
-
-  background: #B9C6E6;
-  left: 10px;
-  right: 10px;
-
-  justify-content: center; /* vertical */
-  align-items: center;     /* horizontal */
-  align-items: center;
-  border-radius: 5px;
-
+/* CONTENEDOR IMAGEN */
+.contenedortriv{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
- 
+
+/* 🔴 CLAVE: quitar posicionamiento heredado */
+.secun .mi-imagen{
+  position:static;      /* ← esto evita superposición */
+  transform:none;       /* ← quita centrado absoluto */
+  width:100%;
+  max-width:400px;
+  height:auto;
+}
+
+/* CONTENEDOR RESPUESTAS */
+.contpreg{
+  width:100%;
+  max-width:400px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+/* BOTONES */
+.btndanger{
+  width:100%;
+}
